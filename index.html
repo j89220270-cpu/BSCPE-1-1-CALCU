@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GPA Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🎓 GPA Calculator</h1>
+    <form method="POST">
+        <input type="number" step="0.01" name="CHEM" placeholder="CHEM Grade" required>
+        <input type="number" step="0.01" name="OOP" placeholder="OOP Grade" required>
+        <input type="number" step="0.01" name="DM" placeholder="DM Grade" required>
+        <input type="number" step="0.01" name="CHF" placeholder="CHF Grade" required>
+        <input type="number" step="0.01" name="PC" placeholder="PC Grade" required>
+        <input type="number" step="0.01" name="CAL" placeholder="CAL Grade" required>
+        <input type="number" step="0.01" name="EDA" placeholder="EDA Grade" required>
+
+        <button type="submit">Calculate GPA</button>
+    </form>
+
+    {% if gpa is not none %}
+        <div class="result">
+            Your GPA is: <strong>{{ gpa }}</strong>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
